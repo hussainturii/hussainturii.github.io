@@ -256,5 +256,89 @@
     "scope": "SurgiSight is in development. Individual perception modules and the complete retrieval workflow require evaluation. It is not a clinically validated diagnostic system; clinical interpretation requires appropriate expert review.",
     "next": "Validate the individual perception modules and the complete evidence-retrieval workflow on permitted, clearly annotated data.",
     "source": "Personal project architecture and SurgiSight project proposal. A public source repository is not yet available."
+  },
+  {
+    "slug": "calder-audit-tool",
+    "name": "Calder Audit Tool",
+    "category": "automation",
+    "label": "WORKFLOW AUTOMATION / OPERATIONS ANALYTICS",
+    "status": "Application project",
+    "summary": "A leasing-operations audit platform connecting website analysis, inquiry workflows, response scoring, and PDF reporting.",
+    "stack": [
+      "TypeScript",
+      "Next.js",
+      "Cloudflare Workers",
+      "D1 + R2"
+    ],
+    "repo": "https://github.com/hussainturii/calder-audit-tool",
+    "visual": "audit",
+    "lead": "An event-driven audit workflow for reviewing property-management websites and leasing-inquiry responses.",
+    "problem": "Leasing operations span website information, contact forms, email responses, and follow-up. Reviewing those stages manually makes it difficult to organize evidence and compare service quality consistently.",
+    "contribution": "I developed a workflow connecting a Next.js dashboard with browser-based website inspection, inquiry handling, inbound-email processing, structured AI scoring, and generated reports. The backend separates stages into queue-driven workers and persists audit state.",
+    "steps": [
+      [
+        "Inspect and initiate",
+        "A dashboard starts an audit. Browser Rendering with Puppeteer captures website evidence and extracts operational metadata. An inquiry worker locates and fills relevant contact-form fields."
+      ],
+      [
+        "Capture and score",
+        "Inbound-email processing associates replies with their audit. A structured LLM rubric assesses response relevance, completeness, tone, next steps, and other leasing-service criteria."
+      ],
+      [
+        "Generate and manage reports",
+        "Report workers render HTML into PDF and store artifacts in R2. D1 and Drizzle track the workflow, while queues coordinate stages and a Durable Object manages browser cooldowns. Configured outreach services support report delivery."
+      ]
+    ],
+    "focus": [
+      "Queue-driven workflow orchestration",
+      "Browser automation and evidence capture",
+      "Structured response scoring",
+      "Dashboard and PDF report generation"
+    ],
+    "scope": "The repository implements the application workflow; this portfolio does not establish independent scoring accuracy, production reliability, or business outcomes. Browser and email stages depend on configured services, supported forms, and operational access.",
+    "next": "Broader workflow tests, evaluation of scoring consistency, and stronger handling of browser failures and duplicate events.",
+    "source": "Repository README, backend entrypoint, worker modules, and dashboard package configuration."
+  },
+  {
+    "slug": "leadiq-low-cost-ai",
+    "name": "LeadIQ — Low-Cost AI",
+    "category": "automation",
+    "label": "CONVERSATIONAL AI / INFERENCE ROUTING",
+    "status": "Application prototype",
+    "summary": "A conversational lead-qualification system using retrieval first, local inference next, and cloud fallback when required.",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "Ollama",
+      "Whisper"
+    ],
+    "repo": "https://github.com/hussainturii/leadiq-low-cost-ai",
+    "visual": "tiered",
+    "lead": "A tiered conversational pipeline designed to control inference cost while maintaining session context and call-state transitions.",
+    "problem": "Using a cloud model for every conversational turn can add avoidable cost and latency. Common questions and objections can often be handled through retrieval, while less predictable turns need more flexible inference.",
+    "contribution": "I developed the tier-routing engine, call-session workflow, API integration, and logging around a retrieval-first design. The codebase also includes audio processing, speech transcription, text-to-speech integration, and browser or telephony connection paths.",
+    "steps": [
+      [
+        "Process an utterance",
+        "Text turns or audio enter the API. Audio components detect speech boundaries, buffer utterances, and use Whisper-based transcription before routing."
+      ],
+      [
+        "Route by evidence and confidence",
+        "The router first searches a response knowledge base, then attempts a local Ollama model, and uses a configured cloud provider when the earlier paths do not produce an accepted result."
+      ],
+      [
+        "Maintain the conversation",
+        "A session manager tracks qualification state and outcomes. FastAPI exposes call and audio endpoints, SQLite records turns and tier usage, and configured speech services generate responses."
+      ]
+    ],
+    "focus": [
+      "Retrieval-first inference routing",
+      "Local and cloud model integration",
+      "Call-state and session management",
+      "Speech pipeline and turn logging"
+    ],
+    "scope": "The public README includes an earlier development plan, while current modules implement additional API and audio functionality. Model and speech paths depend on installed dependencies and provider configuration. Routing percentages, low-latency goals, and low-cost descriptions are not presented as measured deployment results; local inference still has hardware and operating costs.",
+    "next": "Measure response quality, per-tier utilization, complete speech-turn latency, and actual inference costs on representative call scenarios.",
+    "source": "README.md, PROJECT_SUMMARY.md, engine/router.py, api/app.py, audio/pipeline.py, and speech modules."
   }
 ]
