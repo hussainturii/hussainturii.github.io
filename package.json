@@ -1,0 +1,12 @@
+{
+  "name": "hussain-raza-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hussain Raza's computer vision, AI engineering, and research portfolio.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "dev": "node scripts/serve.mjs"
+  }
+}
