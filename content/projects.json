@@ -6,18 +6,37 @@
     "label": "COMPUTER VISION / SYSTEM DESIGN",
     "status": "Software prototype",
     "summary": "An access-control system that connects visual observations, operator review, and a safety-aware virtual gate.",
-    "stack": ["Python", "FastAPI", "React", "OpenCV"],
+    "stack": [
+      "Python",
+      "FastAPI",
+      "React",
+      "OpenCV"
+    ],
     "repo": "https://github.com/hussainturii/fyp_intelligate",
     "visual": "gate",
-    "lead": "Recognition is one part of access control. The rest is deciding what evidence is sufficient, handling uncertainty, and recording what happened.",
+    "lead": "A local access-control prototype integrating visual evidence, operator review, persistent events, and simulated gate control.",
     "problem": "A detection or identity score needs a policy and a review process before it becomes an access decision. IntelliGate explores that complete software workflow using live and recorded video, a browser dashboard, and simulated gate control.",
     "contribution": "I built and integrated the perception, policy, review, persistence, and operator-interface layers as a personal project. The architecture keeps computer-vision observations separate from authorization and gate commands.",
     "steps": [
-      ["Observe", "A fresh-frame capture path feeds face, vehicle, and scene processing. YuNet and SFace provide face candidates; YOLOv8n and EasyOCR support the vehicle and plate baseline."],
-      ["Evaluate", "A central policy routes evidence to allow, deny, or operator review. Unvalidated face liveness does not silently become permission."],
-      ["Act and record", "Authorized commands enter a virtual gate state machine. Events, review decisions, and command outcomes are persisted and presented in the React dashboard."]
+      [
+        "Observe",
+        "A fresh-frame capture path feeds face, vehicle, and scene processing. YuNet and SFace provide face candidates; YOLOv8n and EasyOCR support the vehicle and plate baseline."
+      ],
+      [
+        "Evaluate",
+        "A central policy routes evidence to allow, deny, or operator review. Unvalidated face liveness does not silently become permission."
+      ],
+      [
+        "Act and record",
+        "Authorized commands enter a virtual gate state machine. Events, review decisions, and command outcomes are persisted and presented in the React dashboard."
+      ]
     ],
-    "focus": ["Separation of perception and policy", "Operator review and role-based access", "Fresh-frame processing and event deduplication", "Restart recovery and simulated gate state"],
+    "focus": [
+      "Separation of perception and policy",
+      "Operator review and role-based access",
+      "Fresh-frame processing and event deduplication",
+      "Restart recovery and simulated gate state"
+    ],
     "scope": "The documented integrated baseline is a local software prototype. Gate actions are simulated. Recognition accuracy, liveness, physical actuation, and deployment safety require their own validation; functional integration is not a production-readiness claim.",
     "next": "Representative model evaluation, stronger temporal evidence, and secure physical-controller integration.",
     "source": "README.md and delivery documentation in the project repository."
@@ -29,18 +48,37 @@
     "label": "EMBEDDED AI / TEMPORAL PERCEPTION",
     "status": "Personal project",
     "summary": "Local facial perception, calibrated fatigue signals, and a connected application for driver monitoring.",
-    "stack": ["Raspberry Pi", "MediaPipe", "MQTT", "Flutter"],
+    "stack": [
+      "Raspberry Pi",
+      "MediaPipe",
+      "MQTT",
+      "Flutter"
+    ],
     "repo": "https://github.com/hussainturii/vision-based-driver-monitoring-rasberrypi",
     "visual": "driver",
-    "lead": "A single frame cannot tell the whole story. Driver monitoring needs a personal baseline, temporal evidence, and a clear response to missing signals.",
+    "lead": "An embedded perception pipeline using driver calibration and temporal signals to support fatigue and attention monitoring.",
     "problem": "Eye shape, camera placement, brief mirror checks, and momentary tracking loss can all affect a fatigue alert. This project combines lightweight facial perception with calibrated temporal logic and local application services.",
     "contribution": "I developed the personal-project pipeline connecting facial landmarks and driver state to local alerts, event records, configuration, and a Flutter interface.",
     "steps": [
-      ["Capture and calibrate", "The edge pipeline acquires camera frames and estimates facial landmarks. Calibration establishes an open-eye and neutral-head baseline for the driver."],
-      ["Track over time", "Eye aspect ratio, closure duration, PERCLOS, and head-pose signals feed temporal decisions. Head pose is treated as an orientation cue rather than direct gaze measurement."],
-      ["Connect the application", "MQTT carries edge events to a Node.js backend. The Flutter application presents status, history, settings, and acknowledgement; configured external services support escalation."]
+      [
+        "Capture and calibrate",
+        "The edge pipeline acquires camera frames and estimates facial landmarks. Calibration establishes an open-eye and neutral-head baseline for the driver."
+      ],
+      [
+        "Track over time",
+        "Eye aspect ratio, closure duration, PERCLOS, and head-pose signals feed temporal decisions. Head pose is treated as an orientation cue rather than direct gaze measurement."
+      ],
+      [
+        "Connect the application",
+        "MQTT carries edge events to a Node.js backend. The Flutter application presents status, history, settings, and acknowledgement; configured external services support escalation."
+      ]
     ],
-    "focus": ["On-device inference", "Driver-specific calibration", "Temporal fatigue and attention signals", "Python, Node.js, and Flutter integration"],
+    "focus": [
+      "On-device inference",
+      "Driver-specific calibration",
+      "Temporal fatigue and attention signals",
+      "Python, Node.js, and Flutter integration"
+    ],
     "scope": "The repository describes a Raspberry Pi-oriented system with configuration-dependent notifications and unfinished modules. Camera capture settings are not an end-to-end performance benchmark, and local inference does not imply that optional streaming or notifications stay on the device.",
     "next": "Sustained target-device profiling and independent driver-level evaluation across lighting, eyewear, and camera conditions.",
     "source": "Current project README, edge pipeline, backend, application, and deployment structure."
@@ -52,21 +90,40 @@
     "label": "AGENT SYSTEMS / DESKTOP AUTOMATION",
     "status": "Research prototype",
     "summary": "A Windows AI assistant that grounds language-model plans in desktop controls, browser state, and verified actions.",
-    "stack": ["Python", "PyQt6", "Ollama", "Playwright"],
+    "stack": [
+      "Python",
+      "PyQt6",
+      "Ollama",
+      "Playwright"
+    ],
     "repo": "https://github.com/hussainturii/punkOS",
     "visual": "punkos",
-    "lead": "The interesting part of a desktop agent is the connection between a plan and the application state it can actually observe and change.",
+    "lead": "A Windows automation system connecting language-model planning to observable application state and verified actions.",
     "problem": "A fluent plan does not guarantee a correct click, a valid permission, or a completed task. PunkOS combines model planning with structured UI grounding, local execution, action review, and outcome checks.",
     "contribution": "I built this personal project around a Windows desktop assistant, a PyQt6 dashboard, browser tools, file search, and task history. The current repository supports local Ollama inference and optional cloud-provider adapters.",
     "image": "punkos-dashboard.webp",
     "imageAlt": "PunkOS PyQt6 dashboard displaying a historical browser-task replay with its plan and recorded result.",
     "caption": "Actual project interface displaying a saved historical replay. This image is not a live task or a general reliability benchmark.",
     "steps": [
-      ["Plan", "Convert a natural-language goal and observed context into structured actions using a configured language model."],
-      ["Ground and check", "Use Windows UI Automation or the browser DOM to identify targets, assess action risk, and apply path and permission checks."],
-      ["Execute and verify", "Operate through the appropriate local adapter, inspect the resulting state, and keep task history for review and bounded recovery."]
+      [
+        "Plan",
+        "Convert a natural-language goal and observed context into structured actions using a configured language model."
+      ],
+      [
+        "Ground and check",
+        "Use Windows UI Automation or the browser DOM to identify targets, assess action risk, and apply path and permission checks."
+      ],
+      [
+        "Execute and verify",
+        "Operate through the appropriate local adapter, inspect the resulting state, and keep task history for review and bounded recovery."
+      ]
     ],
-    "focus": ["Accessibility-grounded desktop actions", "Playwright browser workflows", "Local inference and optional cloud adapters", "Action review, stopping, and verification"],
+    "focus": [
+      "Accessibility-grounded desktop actions",
+      "Playwright browser workflows",
+      "Local inference and optional cloud adapters",
+      "Action review, stopping, and verification"
+    ],
     "scope": "A research prototype for supported workflows. Automated regression checks do not establish reliability across arbitrary applications. Cloud adapters transmit selected task context; local inference and cloud inference have different data boundaries.",
     "next": "Broader task benchmarks, clearer recovery behavior, and evaluation under changing application state.",
     "source": "Current README, dashboard screenshot, and docs/VALIDATION.md in the repository."
@@ -78,21 +135,40 @@
     "label": "3D VISION / EXPERIMENTAL NOTEBOOKS",
     "status": "Learning & experiments",
     "summary": "Reconstructing scenes and testing how geometry, camera movement, and lighting affect apparent change.",
-    "stack": ["PyTorch", "Nerfstudio", "gsplat", "Kaggle"],
+    "stack": [
+      "PyTorch",
+      "Nerfstudio",
+      "gsplat",
+      "Kaggle"
+    ],
     "repo": "https://github.com/hussainturii/3D-Gaussian-Splatting",
     "visual": "gaussians",
-    "lead": "A reconstruction can look convincing while still producing misleading change cues. These notebooks investigate that gap through controlled experiments.",
+    "lead": "Controlled reconstruction experiments examining the effects of geometry, viewpoint, and illumination on change analysis.",
     "problem": "RGB differences can be caused by lighting, viewpoint, reconstruction error, or actual geometry edits. I am exploring how those effects appear in rendered Gaussian representations and depth-based comparisons.",
     "contribution": "I documented environment setup, reconstruction training, rendering, Gaussian-parameter inspection, and controlled edits in reproducible notebooks. A related coastal notebook explores alignment and depth-initialized scene representations.",
     "image": "gaussian-splatting.webp",
     "imageAlt": "Notebook output comparing a reconstructed chair rendered with quarter-size, normal-size, and double-size Gaussians.",
     "caption": "Actual notebook output: changing Gaussian size alters coverage, speckling, and blur. The scene comes from the Nerfstudio poster dataset.",
     "steps": [
-      ["Reconstruct", "Prepare available scene images, verify the CUDA renderer, and train an initial Splatfacto reconstruction."],
-      ["Inspect", "Render RGB and depth views, examine Gaussian parameters, and compare their visual effects."],
-      ["Perturb", "Change camera position, appearance, or selected geometry while holding other factors fixed, then inspect resulting change maps."]
+      [
+        "Reconstruct",
+        "Prepare available scene images, verify the CUDA renderer, and train an initial Splatfacto reconstruction."
+      ],
+      [
+        "Inspect",
+        "Render RGB and depth views, examine Gaussian parameters, and compare their visual effects."
+      ],
+      [
+        "Perturb",
+        "Change camera position, appearance, or selected geometry while holding other factors fixed, then inspect resulting change maps."
+      ]
     ],
-    "focus": ["Reconstruction and renderer setup", "Controlled appearance and geometry experiments", "Visibility and viewpoint effects", "Coastal alignment and depth-proxy exploration"],
+    "focus": [
+      "Reconstruction and renderer setup",
+      "Controlled appearance and geometry experiments",
+      "Visibility and viewpoint effects",
+      "Coastal alignment and depth-proxy exploration"
+    ],
     "scope": "Educational and exploratory experiments, not a validated metric change-detection system. Relative depth and reconstruction units are not surveyed distances. Attractive renders do not establish accurate surfaces or erosion volumes.",
     "next": "Geometry-aware comparison with better calibration, independent reference data, and explicit uncertainty.",
     "source": "README.md and embedded outputs in 3dgs-1.ipynb and 3dgs-2 using CoastSnap Data.ipynb."
@@ -104,18 +180,37 @@
     "label": "RETRIEVAL / LANGUAGE APPLICATIONS",
     "status": "Demo application",
     "summary": "A local document question-answering exploration with semantic retrieval and cross-encoder reranking.",
-    "stack": ["Python", "Ollama", "ChromaDB", "Reranking"],
+    "stack": [
+      "Python",
+      "Ollama",
+      "ChromaDB",
+      "Reranking"
+    ],
     "repo": "https://github.com/hussainturii/RAG-application",
     "visual": "rag",
-    "lead": "A useful document answer starts with relevant evidence. Retrieval and reranking matter before a language model writes its response.",
+    "lead": "A local retrieval application combining semantic search, passage reranking, and language-model responses.",
     "problem": "Long documents are difficult to search with keywords alone, and retrieved passages are not always equally relevant. This application explores a local retrieval pipeline with an additional reranking stage.",
     "contribution": "This repository is part of my practical exploration of local language applications, document retrieval, and evidence-based question answering. Its public README identifies it as a RAG and cross-encoder reranking demo.",
     "steps": [
-      ["Index", "Extract suitable document content and create a persistent vector index for retrieval."],
-      ["Retrieve and rerank", "Find semantic candidates and use a cross-encoder to prioritize the passages most relevant to the query."],
-      ["Answer with evidence", "Pass selected context to the configured local model and keep source evidence visible for inspection."]
+      [
+        "Index",
+        "Extract suitable document content and create a persistent vector index for retrieval."
+      ],
+      [
+        "Retrieve and rerank",
+        "Find semantic candidates and use a cross-encoder to prioritize the passages most relevant to the query."
+      ],
+      [
+        "Answer with evidence",
+        "Pass selected context to the configured local model and keep source evidence visible for inspection."
+      ]
     ],
-    "focus": ["Local model integration", "Semantic document retrieval", "Cross-encoder reranking", "Source-grounded answer design"],
+    "focus": [
+      "Local model integration",
+      "Semantic document retrieval",
+      "Cross-encoder reranking",
+      "Source-grounded answer design"
+    ],
     "scope": "A demonstration application. Retrieval can miss relevant evidence, and generated answers can still be unsupported. Reranking and relevance filters reduce some errors; they do not guarantee factual answers.",
     "next": "A versioned retrieval evaluation set with separate relevance, grounding, and latency measurements.",
     "source": "Repository README and public repository description."
@@ -127,20 +222,39 @@
     "label": "MULTIMODAL AI / SURGICAL VIDEO",
     "status": "Project in development",
     "summary": "A retrospective surgical-video concept combining tool observations, phase timelines, transcripts, and semantic search.",
-    "stack": ["YOLO", "ResNet + LSTM", "Whisper", "FAISS"],
+    "stack": [
+      "YOLO",
+      "ResNet + LSTM",
+      "Whisper",
+      "FAISS"
+    ],
     "repo": null,
     "visual": "surgery",
-    "lead": "Surgical footage becomes easier to review when observations and spoken context share a searchable, traceable timeline.",
+    "lead": "A multimodal architecture for organizing retrospective surgical video into searchable, timestamped evidence.",
     "problem": "Reviewing long surgical recordings manually is slow. The project explores how visual tool observations, temporal phase recognition, and optional speech can support retrospective search and documentation.",
     "contribution": "SurgiSight is a personal project exploring a multimodal pipeline for laparoscopic cholecystectomy review. The architecture connects perception outputs to timestamped retrieval records and a review interface.",
     "steps": [
-      ["Prepare", "Normalize video, preserve original timestamps, inspect data quality, and handle missing audio explicitly."],
-      ["Analyze", "Combine proposed tool detection, temporal phase recognition, and speech transcription into structured evidence records."],
-      ["Retrieve", "Search evidence intervals and present source-linked results for a human reviewer instead of relying on an unsupported generated summary."]
+      [
+        "Prepare",
+        "Normalize video, preserve original timestamps, inspect data quality, and handle missing audio explicitly."
+      ],
+      [
+        "Analyze",
+        "Combine proposed tool detection, temporal phase recognition, and speech transcription into structured evidence records."
+      ],
+      [
+        "Retrieve",
+        "Search evidence intervals and present source-linked results for a human reviewer instead of relying on an unsupported generated summary."
+      ]
     ],
-    "focus": ["Multimodal timeline alignment", "Tool and phase analysis", "Timestamped evidence retrieval", "Retrospective review and documentation"],
-    "scope": "The supporting document is a project proposal; implementation and evaluation are ongoing. This is not a clinically validated diagnostic system. Any clinical interpretation requires appropriate expert review.",
+    "focus": [
+      "Multimodal timeline alignment",
+      "Tool and phase analysis",
+      "Timestamped evidence retrieval",
+      "Retrospective review and documentation"
+    ],
+    "scope": "SurgiSight is in development. Individual perception modules and the complete retrieval workflow require evaluation. It is not a clinically validated diagnostic system; clinical interpretation requires appropriate expert review.",
     "next": "Validate the individual perception modules and the complete evidence-retrieval workflow on permitted, clearly annotated data.",
-    "source": "Personal project architecture and the supplied SurgiSight proposal. No public source repository is linked yet."
+    "source": "Personal project architecture and SurgiSight project proposal. A public source repository is not yet available."
   }
 ]
