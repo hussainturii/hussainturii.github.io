@@ -19,6 +19,8 @@ Open http://127.0.0.1:4173. Re-run the build after editing source files, then re
 ## Edit the content
 
 - `content/projects.json`: project summaries, technology lists, source links, case-study text, and scope.
+- `content/research.json`: verified publication citation, progress date, and reported alignment/model comparison values.
+- `scripts/research.mjs`: publication display, homepage research updates, and the detailed coastal research case study.
 - `scripts/build.mjs`: homepage, coastal research page, shared navigation/footer, metadata, sitemap, and generated case studies.
 - `styles.css`: typography, responsive layout, visual system, and system illustrations.
 - `main.js`: accessible navigation, project filters, email copying, and section navigation state.

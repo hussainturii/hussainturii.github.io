@@ -1,0 +1,36 @@
+{
+  "publication": {
+    "title": "Enhanced Machine Learning Workflows for Coastal Cliff Change Detection: From Auto GCP Transfer to Semantic Debris Mapping",
+    "authors": ["Alfredo Jaramillo-Velez", "Meenambika Chandirakumar", "Supun Gamlath", "Hussain Raza", "Raj Prasanna", "Sam McColl", "Saskia de Vilder", "Marion L. Tan", "Carol Stewart", "Thanuja D. Ambegoda"],
+    "venue": "2026 Moratuwa Engineering Research Conference (MERCon)",
+    "year": 2026,
+    "pages": "37–42",
+    "doi": "10.1109/MERCon71835.2026.11691344",
+    "url": "https://ieeexplore.ieee.org/abstract/document/11691344/",
+    "role": "Co-author",
+    "contribution": "Methodology, image alignment, and hybrid georectification.",
+    "metadataSource": "Publisher-deposited Crossref metadata and the University of Moratuwa co-author publication listing."
+  },
+  "progressDate": "31 October 2026",
+  "alignment": {
+    "syntheticTrials": 175,
+    "meanGridErrorPx": 0.025,
+    "maxGridErrorPx": 0.060,
+    "syntheticPointRmsePx": 0.019,
+    "latestFitRmseRangePx": [0.757, 1.461],
+    "latestQueries": 11
+  },
+  "modelComparison": [
+    {"name": "Frozen encoder baseline", "developmentDice": 0.392142},
+    {"name": "Additional decoder training", "developmentDice": 0.429381},
+    {"name": "Layer4 fine-tuning · retained model", "developmentDice": 0.501425}
+  ],
+  "pilotComparison": [
+    {"name": "Retained epoch-8 parent", "developmentDice": 0.501425, "positiveRecall": 0.492891, "negativeFittingFpPercent": 1.6341},
+    {"name": "Negative-training pilot · epoch 8 · rejected", "developmentDice": 0.278322, "positiveRecall": 0.172894, "negativeFittingFpPercent": 0.0316}
+  ],
+  "sources": [
+    "Alignment and ChangeDetection Report.docx",
+    "Siamese_UNet_Progress_20261031.docx"
+  ]
+}
